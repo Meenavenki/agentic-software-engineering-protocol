@@ -152,7 +152,7 @@ protocol/
 
 ## Example: Orthogonal Test Framework
 
-The `examples/` directory contains an engineering example developed using the protocol.
+The `example/` directory contains an engineering example developed using the protocol.
 
 The Orthogonal Test Framework demonstrates an approach to constructing meaningful verification scenarios without attempting to enumerate an entire input space.
 
