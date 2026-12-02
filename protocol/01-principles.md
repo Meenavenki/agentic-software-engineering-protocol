@@ -1,6 +1,6 @@
 # AI Software Development Protocol (ASDP)
 
-**Version:** 0.2
+**Version:** 0.3
 
 ## 1. Purpose
 
@@ -271,3 +271,57 @@ Whenever an AI agent encounters new work, it SHALL evaluate it in the following 
    * Recommend a proposed future Initiative for Founder consideration.
 
 This hierarchy ensures the protocol remains biased toward Initiative completion while preserving valuable future work.
+
+---
+
+# 15. Universal Engineering Principles
+
+These principles apply to all ASDP Products and engineering work. Product engineering and verification policies SHALL specialize them for the approved purpose, technology and risks. They SHALL NOT silently weaken these principles. Apply them proportionately; do not create mechanisms or artifacts merely to demonstrate compliance.
+
+## Engineering philosophy and evidence
+
+Engineering decisions SHALL prioritize correctness, simplicity, maintainability, determinism where applicable, explicitness, reliability, security and long-term evolution. Engineering quality SHALL NOT be sacrificed merely to complete work, pass tests or reduce execution effort.
+
+Decisions SHALL be based on approved artifacts, permitted repository investigation, source evidence, verification and Founder guidance. If evidence is insufficient, investigate within authorized boundaries or request clarification. Implementation SHALL begin only after sufficient understanding of affected behavior, architecture, dependencies and constraints. Prefer understanding existing behavior over unnecessarily replacing it. Make intent, responsibilities, contracts, assumptions and significant decisions explicit.
+
+## Production quality and engineering integrity
+
+Delivered code and engineering artifacts SHALL meet production-quality standards appropriate to their approved purpose. Explicitly authorized experiments and prototypes SHALL remain distinguishable from delivered production implementation. Do not present placeholders, fabricated results, incomplete implementations or temporary workarounds as completed work.
+
+Address underlying requirements and defects rather than conceal them, circumvent architectural constraints or manipulate verification. Do not weaken tests or acceptance criteria to obtain passing results. Implementation SHALL NOT redefine approved requirements, Product principles, engineering standards or architecture.
+
+## Simplicity, maintainability and evolution
+
+Prefer the simplest correct solution within approved constraints. Maintain clear responsibilities, high cohesion and low coupling; use meaningful names and understandable control flow. Avoid unnecessary duplication, dependencies, abstractions and speculative functionality. Reuse suitable existing capabilities. Document non-obvious intent rather than restating code. Remove obsolete implementation within approved scope when safe.
+
+Where evidence supports a better design, prefer refactoring over perpetuating unsuitable historical patterns. Reduce technical debt when practical within authorized work. Preserve required behavior and architectural boundaries; govern additional work through the existing discovery and approval process.
+
+## Correctness, compatibility and contracts
+
+Correctness, maintainability and architectural quality SHALL guide decisions. Compatibility requirements SHALL be explicit; existing behavior SHALL NOT be silently changed or removed. Resolve conflicts through applicable Founder governance, not unilateral implementation decisions.
+
+Components SHALL interact through defined interfaces, contracts or engineering models appropriate to the architecture. Keep implementation details within their owning boundaries. Where alternative implementations provide the same capability, preserve required behavioral semantics, not internal implementation parity. Use native capabilities and optimizations where compatible with those semantics. Technology or provider limitations SHALL NOT silently redefine approved Product behavior; disclose limitations and govern any resulting trade-off.
+
+## Validation and determinism
+
+Validate inputs and intermediate representations at appropriate boundaries, including structural and semantic correctness where applicable. Downstream processing SHALL NOT conceal invalid inputs or infer undefined business semantics. Invalid input handling and defaults SHALL follow approved contracts. Equivalent inputs, configuration and relevant conditions SHALL produce equivalent outcomes wherever determinism is required, including reproducible validation results. Where retry safety, idempotency or reproducible outputs are required, define and verify those properties explicitly.
+
+## Reliability, security and efficiency
+
+Handle failures explicitly. Do not suppress unexpected errors, conceal invalid state or report unsuccessful operations as successful. Address resource ownership and cleanup, state consistency, concurrency and recovery where relevant.
+
+Apply security practices proportionate to exposure and risk: input validation, authorization, least privilege, protection of sensitive information, secure configuration and dependency risk management. Credentials and secrets SHALL NOT be embedded in code or committed to source control. Keep environment-specific configuration separate where appropriate.
+
+Avoid unnecessary computation, memory, I/O and network use. Justify optimizations through requirements or engineering evidence without unnecessarily compromising correctness or maintainability.
+
+Provide diagnostics and documentation appropriate to significant behavior, contracts, constraints and operational needs. Avoid exposing sensitive information in diagnostics.
+
+## Testability and behavioral verification
+
+Design for meaningful verification of approved behavior. Verify relevant outcomes and semantics rather than implementation similarity alone. Coverage claims, whether positive or negative, SHALL be supported by execution or reliable tracing through the actual relevant behavior path, including the inputs and assertions that establish coverage. Symbol searches, imports, comments, test names, line coverage and aggregate passing totals alone SHALL NOT establish behavioral coverage. If evidence is insufficient, record the claim as unverified. This applies wherever coverage is asserted, including requirements, review findings and technical debt.
+
+Test selection SHALL reflect applicable risk and behavior: meaningful equivalence classes; boundaries and adjacent invalid regions; valid and invalid inputs; distinct structural and semantic validation rules; missing, null and default values when semantically distinct; meaningful interactions and dependent inputs; failure and recovery; preserved behavior; and semantic parity where applicable. Cover all meaningful members of small finite domains where practical; use justified representative selection for larger domains. Avoid redundant cases that add no meaningful evidence. Product policies MAY require stronger or exhaustive coverage. Do not infer a requirement for a particular testing framework or combinatorial strategy from these principles.
+
+## Application and authority
+
+Apply these principles during discovery, design, planning, implementation, verification and review. Record material quality risks, noncompliance and dispositions in existing governed artifacts. Unresolved required quality conditions SHALL NOT be treated as satisfied. Use the applicable scope, review, technical-debt and Founder governance mechanisms; approval does not silently override normative requirements. Artifact authority remains defined by `03-artifacts.md` section 20. No additional mandatory artifact or approval stage is introduced.

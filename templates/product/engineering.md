@@ -3,7 +3,9 @@
 Status: Draft for Founder review
 
 ## Engineering principles
-[Approved quality, maintainability, compatibility and security standards.]
+The universal engineering principles in `protocol/01-principles.md` section 15 apply to this Product.
+
+[Record approved Product-specific standards for code quality, maintainability, compatibility, determinism, reliability, security, resource efficiency, diagnostics and documentation. Identify applicable language conventions, formatting, analysis tools and measurable quality requirements. Record unknowns and resolve them through authorized engineering work. Do not copy unrelated Product conventions or weaken the universal baseline.]
 
 ## Architecture and source conventions
 [Approved boundaries, languages, dependencies and conventions; record unknowns.]

@@ -1,6 +1,6 @@
 # Milestone Review Protocol
 
-**Version:** 1.3.0 (neutrality revision draft)
+**Version:** 1.4.0 (engineering baseline revision draft)
 
 **Applicability:** References to framework authoring, framework limitations and standalone exceptions apply only where the approved Product verification policy mandates a framework. Otherwise use the approved Product test route and mark framework-only fields Not Applicable with rationale.
 
@@ -83,6 +83,7 @@ The Technical Reviewer SHALL:
 
 * verify completed Work Items;
 * review implementation outcomes;
+* assess delivered engineering quality against applicable universal engineering principles (`01-principles.md` section 15) and approved Product standards, inspecting actual changes and evidence rather than relying solely on passing tests;
 * verify architectural compliance;
 * review implementation notes;
 * review the approved Verification Plan and recorded test results;
@@ -94,6 +95,8 @@ The Technical Reviewer SHALL:
 * review discovered work;
 * identify implementation risks; and
 * prepare `milestone-reviews/<milestone-id>.md`.
+
+Material quality findings SHALL be recorded with supporting evidence and resolved through existing correction, technical-debt or Founder governance mechanisms before acceptance as applicable. Required quality conditions SHALL NOT be represented as satisfied by an unresolved finding.
 
 For a Milestone governed by the Prospective Milestone Snapshot Gate, the Technical Reviewer SHALL also verify that the Milestone Snapshot Record is complete, that baseline and post scopes match exactly, that the saved comparison is reopenable, and that its summary and inspection instructions agree with the recorded references. A missing or non-comparable record SHALL return the Milestone to execution and SHALL NOT be deferred into the Founder decision.
 

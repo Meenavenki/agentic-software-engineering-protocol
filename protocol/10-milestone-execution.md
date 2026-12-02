@@ -1,6 +1,6 @@
 # Milestone Execution Protocol
 
-**Version:** 1.3.0 (neutrality revision draft)
+**Version:** 1.4.0 (engineering baseline revision draft)
 
 **Applicability:** References to framework authoring, framework limitations and standalone exceptions apply only where the approved Product verification policy mandates a framework. Otherwise use the approved Product test route and mark framework-only fields Not Applicable with rationale.
 
@@ -93,6 +93,7 @@ Execution SHALL adhere to the following principles.
 8. Verification SHALL follow the approved targeted Verification Plan rather than defaulting to the complete Product test suite.
 9. New Product-test authoring SHALL comply with the framework-first and prior standalone-exception authority rules in the Work Management Protocol.
 10. Execution evidence SHALL use the Test Evidence Inventory defined by the Artifact Specifications.
+11. Implementation and verification SHALL comply with applicable universal engineering principles (`01-principles.md` section 15) and approved Product standards. Do not conceal defects, circumvent scope or architecture, or weaken verification to obtain passing results. Route material quality conflicts through existing governance.
 
 ---
 

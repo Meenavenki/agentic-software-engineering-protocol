@@ -8,6 +8,7 @@ The operational instructions for AI participants are defined by:
 - development/product.md
 - development/engineering.md
 - development/verification.md
+- protocol/01-principles.md
 - protocol/14-founder-interaction-protocol.md
 - protocol/16-founder-command-protocol.md
 

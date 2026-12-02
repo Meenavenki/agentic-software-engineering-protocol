@@ -1,6 +1,6 @@
 # Architecture Discovery Protocol
 
-**Version:** 1.0.0
+**Version:** 1.1.0 (engineering baseline revision draft)
 
 ## 1. Purpose
 
@@ -202,6 +202,8 @@ Architecture Discovery SHALL:
 * encourage reuse of existing components;
 * isolate architectural change where possible; and
 * maintain clear component responsibilities.
+
+The Software Architect SHALL apply the universal engineering principles (`01-principles.md` section 15) and approved Product standards. Assess relevant contracts, maintainability, security, reliability, determinism, resource efficiency, compatibility and testability. Record material design trade-offs and risks in the existing Architecture Document; do not introduce mechanisms without a justified need.
 
 ---
 

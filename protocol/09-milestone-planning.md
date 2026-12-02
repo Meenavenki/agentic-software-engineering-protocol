@@ -1,6 +1,6 @@
 # Milestone Planning Protocol
 
-**Version:** 1.2.0 (neutrality revision draft)
+**Version:** 1.3.0 (engineering baseline revision draft)
 
 ## 1. Purpose
 
@@ -132,6 +132,8 @@ All planned parallel execution SHALL conform to the Work Management Protocol.
 # 11. Verification Planning
 
 The Project Planner SHALL define a Verification Plan for each Milestone.
+
+The Project Planner SHALL translate material engineering quality risks and applicable universal engineering principles (`01-principles.md` section 15) into acceptance criteria and appropriate verification in existing Milestone and Work Item artifacts. Select behavioral evidence and representative cases according to risk and approved Product verification policy. Record material coverage limitations rather than asserting unsupported coverage.
 
 The Verification Plan SHALL identify:
 

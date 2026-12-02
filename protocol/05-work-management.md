@@ -1,6 +1,6 @@
 # Work Management Protocol
 
-**Version:** 1.6.0 (neutrality revision draft)
+**Version:** 1.7.0 (engineering baseline revision draft)
 
 **Applicability:** References to framework authoring, framework limitations and standalone exceptions apply only where the approved Product verification policy mandates a framework. Otherwise use the approved Product test route and mark framework-only fields Not Applicable with rationale.
 
@@ -189,7 +189,7 @@ The assignment SHALL identify the applicable Product test authoring guidance and
 For every assigned Work Item, the specialist SHALL:
 
 1. read Initiative State;
-2. read the Work Item and referenced artifacts;
+2. read the Work Item and referenced artifacts, including applicable universal engineering principles in `01-principles.md` section 15 and Product engineering and verification standards;
 3. set the Work Item to `InProgress` through the Orchestrator;
 4. perform only the assigned work;
 5. update only permitted artifacts;
@@ -260,6 +260,8 @@ Repository-wide source-code investigation is permitted only when the Founder has
 
 The Orchestrator SHALL validate an `InReview` Work Item against its objective, deliverables, acceptance criteria, verification results, and permitted artifact changes.
 
+The Orchestrator SHALL inspect the delivered changes for compliance with applicable universal engineering principles (`01-principles.md` section 15) and approved Product standards. Passing tests alone SHALL NOT establish implementation quality. Record material findings and require correction or applicable governed disposition before completion; do not silently accept unmet requirements.
+
 For every added test or material test or test group modification, the Orchestrator SHALL verify that:
 
 * the applicable authoring guidance was assessed;
@@ -268,7 +270,7 @@ For every added test or material test or test group modification, the Orchestrat
 * required test runs and results are recorded; and
 * inventory-ready results satisfy the Test Evidence Inventory contract in the Artifact Specifications.
 
-An unauthorized standalone addition SHALL be rejected even when it passes. A passing result, pending decision, or retrospective record SHALL NOT cure missing prior authority.
+Where a framework is mandated, an addition bypassing it without matching prior Founder authority SHALL be rejected even when it passes. A passing result, pending decision, or retrospective record SHALL NOT cure missing prior authority.
 
 If corrections are required, the Work Item returns to `InProgress` with review findings recorded.
 

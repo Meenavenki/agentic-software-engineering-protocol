@@ -53,6 +53,8 @@ This package contains a draft project-neutral revision. Use an approved revision
 | `development/templates/` | Canonical templates consistent with current artifact specifications; verify availability and schema before use. |
 | `development/initiatives/` | Initiative Catalog; empty for a new Product unless existing governed history is being preserved. |
 
+Apply the universal engineering principles in `protocol/01-principles.md` section 15 when establishing Product engineering and verification policies. For existing Products, preserve approved engineering and verification standards; reconcile conflicts explicitly through Founder governance rather than replacing them with empty templates or weakening them. For greenfield Products, record applicable standards and unresolved technology-specific choices without inventing decisions.
+
 A root `AGENTS.md` that delegates to `development/agents.md` is a tool-entry convention, not a new normative artifact.
 
 Use `templates/AGENTS.md` for the root entry point. Copy the contents of `templates/product/` into `development/`, completing the Product-specific knowledge documents and retaining existing approved records when onboarding an existing Product. Initialize `development/product-backlog.md` with the heading `# Product Backlog` and a statement that no proposals have been approved. Keep `templates/product-backlog.md` in `development/templates/` for recording actual Founder-approved proposals. Copy the canonical Initiative templates from the top level of `templates/` into `development/templates/` (excluding `AGENTS.md` and the Product starter directory). Preserve existing approved templates when onboarding an existing Product; reconcile any differences explicitly.
@@ -82,7 +84,7 @@ Prepare the agreed Product repository with a Founder-approved base branch. Prese
 
 - [ ] Product identity and repository ownership established; exactly one Product represented.
 - [ ] Protocol baseline identified and portability issues resolved or explicitly recorded as blockers.
-- [ ] Product definition and engineering knowledge reviewed by Founder; unresolved choices visible.
+- [ ] Product definition and engineering knowledge reviewed by Founder; universal engineering principles referenced, existing approved standards preserved or explicitly reconciled, and unresolved choices visible.
 - [ ] Verification policy and applicable environment commands documented or explicitly pending authorized discovery.
 - [ ] Agent startup references resolve, including applicable verification standards.
 - [ ] Portfolio, backlog, intake and template conventions validated; no foreign Product state copied.
