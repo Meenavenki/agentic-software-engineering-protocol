@@ -1,6 +1,8 @@
 # Review Discussion Protocol
 
-**Version:** 1.2.0
+**Version:** 1.2.0 (neutrality revision draft)
+
+**Applicability:** References to framework authoring, framework limitations and standalone exceptions apply only where the approved Product verification policy mandates a framework. Otherwise use the approved Product test route and mark framework-only fields Not Applicable with rationale.
 
 # 1. Purpose
 
@@ -120,7 +122,7 @@ the specific entries relevant to the batch. It SHALL record the evidence state,
 limitations and proposed handling, and any Founder execution condition or
 reported result through the fields defined by the Artifact Specifications.
 
-An empty added or materially modified Suite inventory SHALL be stated explicitly
+An empty added or materially modified test or test group inventory SHALL be stated explicitly
 and accompanied by the applicable verification evidence. An aggregate passing
 total, an unlabelled report or viewer link, or a planned-test list SHALL NOT
 satisfy the delivered-work evidence obligation.

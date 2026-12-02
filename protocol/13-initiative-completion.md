@@ -1,4 +1,4 @@
-﻿# Initiative Completion Protocol
+# Initiative Completion Protocol
 
 **Version:** 1.1.0
 

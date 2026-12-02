@@ -1,4 +1,4 @@
-﻿# Architecture Evolution Protocol
+# Architecture Evolution Protocol
 
 **Version:** 1.0.0
 

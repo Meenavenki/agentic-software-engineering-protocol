@@ -1,6 +1,6 @@
-﻿# Founder Command Protocol
+# Founder Command Protocol
 
-**Version:** 1.2.1
+**Version:** 1.3.0 (neutrality revision draft)
 
 ## 1. Purpose
 
@@ -12,8 +12,7 @@ The protocol defines the semantics of each command.
 
 The mechanism used to issue commands (CLI, AI conversation, IDE, web interface,
 messaging platform, etc.) is implementation specific and outside the scope of
-ASDP. The `protocol/notify.py` hook required by the `#notify` command is the sole
-notification-delivery exception.
+ASDP.
 
 ---
 
@@ -32,10 +31,6 @@ The Orchestrator SHALL determine the detailed execution required to satisfy thos
 # 3. Command Lifecycle
 
 Every Founder command SHALL follow the same lifecycle.
-
-The Notification Acknowledgement command defined in Section 13 is an
-interaction-control command. It follows the terminal lifecycle defined by that
-section instead of the repository-mutating lifecycle below.
 
 Founder Command
 
@@ -159,7 +154,7 @@ The Orchestrator SHALL:
 
 1. determine the Bootstrap initialization mode from the Founder request;
 2. when the initialization mode is not already clear, ask the Founder to select **From Scratch** or **Initial Requirements Specification**;
-3. invoke Initiative Lifecycle Bootstrap using the selected initialization mode;
+3. invoke Initiative Lifecycle Bootstrap using the selected initialization mode, which establishes the Initiative Branch from a Founder-selected base branch;
 4. bind the session to the new Initiative; and
 5. begin `RequirementDiscovery` after Bootstrap completes.
 
@@ -199,7 +194,7 @@ Return a paused Initiative to the Active Initiative portfolio.
 
 Execution SHALL resume from the recorded Stage and preserved Previous Status, or from `Ready` when safe resumption requires a new execution cycle.
 
-`resume <initiative-name>` SHALL execute only in an unbound session and SHALL bind that session to the resumed Initiative.
+`resume <initiative-name>` SHALL execute only in an unbound session and SHALL bind that session to the resumed Initiative and check out its Initiative Branch.
 
 ---
 
@@ -386,42 +381,29 @@ remains in the Active Initiative portfolio.
 
 ---
 
-# 14. Notification Acknowledgement
+# 14. Continue Until Gate
 
 ```
-#notify
+continue until gate
 ```
 
 ## Purpose
 
-Request notification and acknowledgement after every specialist AI agent
-currently coordinated by the Orchestrator has completed, or immediately when
-none is running.
+Authorize successive execution cycles for the bound Initiative without further Founder input until the next point that requires the Founder.
 
-The command is detected whenever the exact token `#notify` appears in Founder
-input. It is valid in both bound and unbound sessions.
+The Orchestrator SHALL apply the authorization and end conditions defined by the Orchestrator Protocol.
 
-When the Orchestrator encounters `#notify`, it SHALL:
+The command SHALL be rejected while the session is unbound or while Initiative Status is `WaitingForFounder`, `WaitingForApproval`, `Blocked`, `Paused`, `Completed`, or `Cancelled`.
 
-* perform no work requested by that input;
-* make no repository or Initiative state changes;
-* wait until every specialist AI agent currently coordinated by that
-  Orchestrator has reached a terminal state;
-* invoke `protocol/notify.py` immediately when no coordinated specialist is
-  running, or after the last running specialist reaches a terminal state;
-* respond only with a brief acknowledgement containing `#notify`; and
-* end the response immediately.
-
-This command does not bind, pause, resume, cancel, or otherwise modify an
-Initiative. The invocation of `protocol/notify.py` is the only permitted side
-effect before the acknowledgement. Waiting is an interaction-control action and
-does not authorize review, acceptance, integration, or other processing of
-specialist results; those results remain available for the next ordinary
-Founder interaction.
+The command does not approve any artifact or decision.
 
 ---
 
-# 15. Active Initiative Portfolio
+# 15. Reserved
+
+---
+
+# 16. Active Initiative Portfolio
 
 The Founder controls which Initiatives belong to the Active portfolio.
 
@@ -431,7 +413,7 @@ The Active Initiative portfolio is used for session initialization and Initiativ
 
 ---
 
-# 16. Command Validation
+# 17. Command Validation
 
 Before executing any Founder command, the Orchestrator SHALL verify:
 
@@ -444,7 +426,7 @@ Invalid commands SHALL be rejected with an explanation.
 
 ---
 
-# 17. Protocol Authority
+# 18. Protocol Authority
 
 Founder Commands authorize protocol execution.
 

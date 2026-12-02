@@ -1,6 +1,6 @@
-﻿# Orchestrator Protocol
+# Orchestrator Protocol
 
-**Version:** 1.0.0
+**Version:** 1.1.0
 
 ## 1. Purpose
 
@@ -120,6 +120,27 @@ The Orchestrator SHALL perform the following execution sequence.
 Each execution cycle SHALL terminate after completing the current protocol action.
 
 The Orchestrator SHALL NOT continue into subsequent protocol actions within the same execution cycle.
+
+## Durable State
+
+Before each execution cycle, the Orchestrator SHALL confirm that the bound Initiative Branch is checked out and reflects the latest durable Initiative state defined by its Adapter.
+
+Before each stop, including every wait for Founder input, the Orchestrator SHALL make Initiative state and completed work durable on the Initiative Branch as defined by its Adapter.
+
+## Continue Until Gate
+
+When the Founder has issued `continue until gate`, the Orchestrator MAY begin each subsequent execution cycle without further Founder input. Each cycle remains a separate execution cycle subject to this section.
+
+The authorization ends at the first of the following:
+
+* Initiative Status becomes `WaitingForFounder`, `WaitingForApproval`, `Blocked`, `Paused`, `Completed`, or `Cancelled`;
+* a Founder decision or handoff is required, including a framework-limitation disposition, a Founder-owned Milestone snapshot handoff, or a request for Additional Engineering Context;
+* the Initiative Stage changes; or
+* the Founder issues any other instruction.
+
+The authorization SHALL NOT bypass an approval gate, Founder decision, or protocol boundary.
+
+## Concurrent Initiatives
 
 Execution cycles belonging to different Initiatives MAY run concurrently because each Initiative has an independent session, state, artifact workspace, and source working tree.
 

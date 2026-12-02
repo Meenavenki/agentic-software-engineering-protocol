@@ -1,6 +1,6 @@
 # AGENTS
 
-This repository contains the **AI Software Development Protocol (ASDP)** and examples demonstrating its application.
+This repository maintains the **AI Software Development Protocol (ASDP)**, its guides and reusable templates.
 
 AI participants working in this repository SHALL follow ASDP.
 
@@ -10,9 +10,11 @@ AI participants working in this repository SHALL follow ASDP.
 protocol/
     Normative ASDP specifications.
 
-examples/
-    Example implementations and engineering artifacts demonstrating
-    application of the protocol.
+guides/
+    Adoption and usage guides.
+
+templates/
+    Reusable Product and Initiative artifact templates.
 ```
 
 The repository is the system of record.
@@ -37,7 +39,7 @@ Additional context SHALL be acquired only when required by the current engineeri
 
 ## Protocol Authority
 
-Documents under `protocol/` define the normative ASDP behavior.
+Documents under `protocol/` define the normative ASDP behavior. Guides and templates support the protocol and do not introduce additional normative rules. Product-specific engineering, architecture, verification and execution policies SHALL NOT be introduced into generic ASDP specifications.
 
 When instructions conflict, protocol-defined governance and lifecycle rules take precedence over conversational assumptions.
 
@@ -105,16 +107,6 @@ Verification SHOULD be proportional to the affected scope and identified risk.
 Do not substitute broad test execution for targeted verification when the protocol defines a more appropriate verification scope.
 
 Review outcomes, failures, discovered work, and unresolved risks SHALL remain traceable.
-
-## Examples
-
-Content under `examples/` demonstrates applications of ASDP.
-
-Examples are not normative protocol definitions.
-
-When an example conflicts with `protocol/`, the protocol takes precedence.
-
-Example-specific architecture, implementation, or verification rules SHALL NOT be generalized into ASDP requirements unless they are explicitly defined by the protocol.
 
 ## Code and Communication Style
 

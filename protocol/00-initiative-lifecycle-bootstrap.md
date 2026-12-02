@@ -1,6 +1,6 @@
 # Initiative Lifecycle Bootstrap
 
-**Version:** 1.2.0
+**Version:** 1.3.0 (neutrality revision draft)
 
 # 1. Purpose
 
@@ -25,9 +25,9 @@ The Founder MAY start a new Initiative by providing an Initiative name or initia
 Examples include:
 
 ```text
-start provider-validation-refactor
-start ui-schema-support
-start postgres-enum-support
+start input-validation-refactor
+start accessibility-improvements
+start account-recovery
 ```
 
 In this mode, Bootstrap SHALL create the initial draft Requirements Specification from Founder-provided intent and available engineering context in accordance with this protocol.
@@ -44,7 +44,7 @@ Example:
 
 ```text
 Initialize a new Initiative using
-initiative-intake/proposed/provider-validation-refactor.md
+initiative-intake/proposed/input-validation-refactor.md
 ```
 
 In this mode, Bootstrap SHALL use the Founder-selected Initial Requirements Specification to initialize the Initiative's `requirements.md`.
@@ -82,15 +82,35 @@ The Founder MAY confirm or correct the proposed Initiative Context.
 Bootstrap SHALL:
 
 1. establish the Initiative Context;
-2. create the Initiative workspace;
-3. initialize `initiative.yaml`;
-4. initialize `status.md`;
-5. establish a draft `requirements.md` using the selected Bootstrap initialization mode;
-6. register the Initiative in `development/active-initiatives.yaml`;
-7. bind the current session to the Initiative; and
-8. transfer control to Requirement Discovery.
+2. establish the Initiative Branch;
+3. create the Initiative workspace;
+4. initialize `initiative.yaml`;
+5. initialize `status.md`;
+6. establish a draft `requirements.md` using the selected Bootstrap initialization mode;
+7. register the Initiative in `development/active-initiatives.yaml`;
+8. bind the current session to the Initiative; and
+9. transfer control to Requirement Discovery.
 
 Bootstrap SHALL NOT approve requirements, design architecture, plan milestones, or perform implementation work.
+
+---
+
+# 4.1 Initiative Branch
+
+Every Initiative SHALL have exactly one Initiative Branch, named according to the convention in `development/workspace.md`. The Initiative Branch is the Initiative's source working tree in every session.
+
+Before creating the Initiative workspace, the Orchestrator SHALL:
+
+1. ask the Founder for the base branch, without assuming or proposing one;
+2. create the Initiative Branch from the selected base branch;
+3. check out the Initiative Branch; and
+4. create every Bootstrap artifact on the Initiative Branch.
+
+When the Founder has already named the base branch, the Orchestrator SHALL NOT ask again.
+
+When a branch with the Initiative Branch name already exists, Bootstrap SHALL stop and ask the Founder.
+
+Bootstrap SHALL NOT merge the Initiative Branch into its base branch or any other branch. Integration remains the Founder's responsibility.
 
 ---
 
@@ -167,7 +187,7 @@ initiative-intake/
 
 When Bootstrap is initiated from a file under `initiative-intake/proposed/`, the source file SHALL remain unchanged while Bootstrap is in progress.
 
-After all other Bootstrap initialization activities have completed successfully, the Orchestrator SHALL move the source Initial Requirements Specification from:
+After all other Bootstrap initialization activities have completed successfully, the Orchestrator SHALL move the source Initial Requirements Specification, on the Initiative Branch, from:
 
 ```text
 initiative-intake/proposed/
@@ -185,7 +205,7 @@ The move SHALL occur only after:
 * `initiative.yaml` has been initialized;
 * `status.md` has been initialized;
 * the governed `requirements.md` has been established;
-* * the Initiative has been registered in `development/active-initiatives.yaml`; and
+* the Initiative has been registered in `development/active-initiatives.yaml`; and
 * the current session has been bound to the new Initiative.
 
 If Bootstrap fails or stops before completion, the source Initial Requirements Specification SHALL remain under `initiative-intake/proposed/`.
@@ -228,6 +248,7 @@ Bootstrap SHALL initialize `initiative.yaml` with:
 
 * Stage: `RequirementDiscovery`;
 * Status: `Ready`;
+* Initiative Branch and Base Branch;
 * no pending approval; and
 * Requirement Discovery as the next action.
 
@@ -256,6 +277,7 @@ Requirement Discovery SHALL investigate, complete, review, and obtain Founder ap
 Bootstrap is complete when:
 
 * the Initiative Context is recorded;
+* the Initiative Branch exists, is checked out, and is recorded in `initiative.yaml`;
 * the Initiative workspace exists;
 * `initiative.yaml` is initialized;
 * `status.md` reflects the initialized state;

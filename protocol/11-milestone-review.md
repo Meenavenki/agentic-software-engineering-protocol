@@ -1,6 +1,8 @@
-﻿# Milestone Review Protocol
+# Milestone Review Protocol
 
-**Version:** 1.2.0
+**Version:** 1.3.0 (neutrality revision draft)
+
+**Applicability:** References to framework authoring, framework limitations and standalone exceptions apply only where the approved Product verification policy mandates a framework. Otherwise use the approved Product test route and mark framework-only fields Not Applicable with rationale.
 
 ## 1. Purpose
 
@@ -53,7 +55,7 @@ The Technical Reviewer SHALL determine whether:
 * the approved Verification Plan was executed;
 * all applicable Initiative Tests passed;
 * Targeted Existing Test results support the Milestone success criteria;
-* every added test or material Suite modification used the repository framework or has matching prior Founder exception authority under the Work Management Protocol;
+* every added test or material test or test group modification used the approved Product authoring route or has matching prior Founder exception authority under the Work Management Protocol;
 * applicable test evidence is complete, usable, current, and traceable under the Artifact Specifications;
 * technical debt has been identified;
 * additional work has been discovered; and
@@ -84,14 +86,16 @@ The Technical Reviewer SHALL:
 * verify architectural compliance;
 * review implementation notes;
 * review the approved Verification Plan and recorded test results;
-* audit every added test and material Suite modification for framework use or a linked exact-scope prior standalone exception under the Work Management Protocol;
-* reject unauthorized standalone additions regardless of passing results;
+* audit every added test and material test or test group modification for approved Product authoring route or a linked exact-scope prior standalone exception under the Work Management Protocol;
+* where a framework is mandated, reject additions that bypass it without matching prior Founder authority regardless of passing results;
 * audit the applicable Test Evidence Inventory for coverage completeness, usability, provenance, freshness, disclosed limitations, and consistency with accepted Work Item evidence;
 * confirm that full-suite execution was not silently substituted for targeted verification and is not required unless Founder-approved;
 * review technical debt;
 * review discovered work;
 * identify implementation risks; and
 * prepare `milestone-reviews/<milestone-id>.md`.
+
+For a Milestone governed by the Prospective Milestone Snapshot Gate, the Technical Reviewer SHALL also verify that the Milestone Snapshot Record is complete, that baseline and post scopes match exactly, that the saved comparison is reopenable, and that its summary and inspection instructions agree with the recorded references. A missing or non-comparable record SHALL return the Milestone to execution and SHALL NOT be deferred into the Founder decision.
 
 ---
 
@@ -162,9 +166,11 @@ The Founder SHALL review:
 * architectural observations; and
 * recommendations for subsequent work.
 
-Before requesting the Milestone decision, the Orchestrator SHALL present the Milestone's relevant added or materially modified Suite entries and any approved standalone entries using the Test Evidence Inventory defined by the Artifact Specifications and the delivered-work review rules in the Review Discussion Protocol. Each presentation SHALL identify the entries relevant to this Milestone and provide actionable manual-verification access through that owned inventory. Aggregate passing totals or an unlabelled report or viewer link SHALL NOT satisfy this requirement. An empty inventory SHALL be presented explicitly with its applicable verification evidence.
+Before requesting the Milestone decision, the Orchestrator SHALL present the Milestone's relevant added or materially modified test or test group entries and any approved standalone entries using the Test Evidence Inventory defined by the Artifact Specifications and the delivered-work review rules in the Review Discussion Protocol. Each presentation SHALL identify the entries relevant to this Milestone and provide actionable manual-verification access through that owned inventory. Aggregate passing totals or an unlabelled report or viewer link SHALL NOT satisfy this requirement. An empty inventory SHALL be presented explicitly with its applicable verification evidence.
 
 Presentation is mandatory. Focused Founder execution is optional unless the Founder explicitly makes it an approval condition. The AI's required Initiative Test and Targeted Existing Test verification remains independent and SHALL NOT be deferred to the Founder. When Founder execution is an explicit condition, the condition remains pending until the Founder reports the required result or explicitly revises it; silence or Milestone approval SHALL NOT be recorded as execution.
+
+For a governed Milestone, before requesting the decision the Orchestrator SHALL separately present the saved baseline-to-post comparison, its exact reported scope, summary, actionable inspection path, and any recorded limitations. The Founder-owned snapshot runs are required handoffs under this gate, not AI verification and not evidence that the Founder executed any other focused or full-suite condition.
 
 The Founder MAY:
 
@@ -181,8 +187,9 @@ Milestone Review is complete when:
 * `milestone-reviews/<milestone-id>.md` has been completed;
 * implementation quality has been assessed;
 * Initiative Test and Targeted Existing Test results have been reviewed;
-* framework-first compliance and matching prior exception authority have been audited;
+* approved Product authoring route compliance and any required matching prior exception authority have been audited;
 * the applicable Test Evidence Inventory has been audited and presented before the decision;
+* the applicable Milestone Snapshot Record and saved comparison have been audited and presented before the decision;
 * any explicit Founder execution condition has been satisfied or explicitly revised;
 * technical debt has been reviewed;
 * architectural observations have been recorded; and
@@ -226,11 +233,13 @@ Before exiting this stage, the Technical Reviewer SHALL verify:
 
 ☐ Targeted Existing Test results reviewed
 
-☐ Framework use or matching prior standalone authority audited for every added test
+☐ Approved authoring route or matching prior standalone authority audited for every added test
 
 ☐ Test Evidence Inventory completeness, usability, provenance, and freshness audited
 
-☐ Relevant Suite inventory presented before Founder decision
+☐ Relevant test inventory presented before Founder decision
+
+☐ Applicable baseline-to-post snapshot comparison presented before Founder decision
 
 ☐ Explicit Founder execution conditions resolved, when applicable
 

@@ -8,6 +8,15 @@ The repository becomes the persistent engineering memory of the project.
 
 This allows an AI agent to reconstruct the current engineering state, perform a bounded task, record its results, and hand execution to another agent or a future session without depending on conversation history.
 
+## Getting started
+
+- [Product onboarding guide](guides/product-onboarding.md): prepare a new or existing Product repository.
+- [Reusable templates](templates/): initialize repository knowledge and Initiative artifacts.
+- [Codex guide](guides/codex.md): use ASDP with Codex.
+- [Protocol evolution guide](guides/protocol-evolution.md): maintain and evolve ASDP.
+
+The documents under `protocol/` are normative. Guides and templates support their application. Product-specific architecture, engineering, verification and execution policies belong in the Product repository.
+
 ## Why ASDP
 
 AI coding agents are effective at implementation, but sustained software development introduces broader engineering problems:
@@ -92,17 +101,17 @@ An Initiative progresses through a governed engineering lifecycle:
 
 ```text
 Requirement Discovery
-        ↓
+        |
 Architecture Discovery
-        ↓
+        |
 Milestone Planning
-        ↓
+        |
 Milestone Execution
-        ↓
+        |
 Milestone Review
-        ↓
+        |
 Architecture Evolution
-        ↓
+        |
 Initiative Completion
 ```
 
@@ -130,35 +139,25 @@ The `protocol/` directory contains the normative ASDP specification.
 
 ```text
 protocol/
-├── 00-initiative-lifecycle-bootstrap.md
-├── 01-principles.md
-├── 02-initiative-state.md
-├── 03-artifacts.md
-├── 04-requirements.md
-├── 05-work-management.md
-├── 06-orchestrator.md
-├── 07-product-model.md
-├── 08-architecture-discovery.md
-├── 09-milestone-planning.md
-├── 10-milestone-execution.md
-├── 11-milestone-review.md
-├── 12-architecture-evolution.md
-├── 13-initiative-completion.md
-├── 14-founder-interaction-protocol.md
-├── 15-review-discussion-protocol.md
-├── 16-founder-command-protocol.md
-└── 17-engineering-investigation-protocol.md
+|-- 00-initiative-lifecycle-bootstrap.md
+|-- 01-principles.md
+|-- 02-initiative-state.md
+|-- 03-artifacts.md
+|-- 04-requirements.md
+|-- 05-work-management.md
+|-- 06-orchestrator.md
+|-- 07-product-model.md
+|-- 08-architecture-discovery.md
+|-- 09-milestone-planning.md
+|-- 10-milestone-execution.md
+|-- 11-milestone-review.md
+|-- 12-architecture-evolution.md
+|-- 13-initiative-completion.md
+|-- 14-founder-interaction-protocol.md
+|-- 15-review-discussion-protocol.md
+|-- 16-founder-command-protocol.md
+`-- 17-engineering-investigation-protocol.md
 ```
-
-## Example: Orthogonal Test Framework
-
-The `example/` directory contains an engineering example developed using the protocol.
-
-The Orthogonal Test Framework demonstrates an approach to constructing meaningful verification scenarios without attempting to enumerate an entire input space.
-
-Input domains are partitioned according to meaningful equivalence classes, boundaries, structural differences, and interactions. Representative values are then selected to provide useful coverage while avoiding redundant combinations.
-
-The example provides a concrete illustration of applying structured engineering, implementation, and verification practices rather than presenting ASDP only as a theoretical process.
 
 ## Using ASDP
 
@@ -166,7 +165,7 @@ ASDP is designed to be usable with AI coding agents capable of working directly 
 
 The protocol itself is model-independent. It has been used with coding-agent environments including Claude Code and OpenAI Codex.
 
-`AGENTS.md` provides the repository-level entry point for an AI participant. From there, the agent initializes itself from repository state and follows the appropriate ASDP protocol stage.
+In an onboarded Product repository, `AGENTS.md` provides the repository-level entry point for an AI participant. From there, the agent initializes itself from repository state and follows the appropriate ASDP protocol stage.
 
 ## Status
 

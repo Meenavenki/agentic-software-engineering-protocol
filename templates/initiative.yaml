@@ -1,0 +1,40 @@
+# Authoritative Initiative execution state.
+# The Orchestrator owns this file. status.md is its human-readable projection.
+
+id:
+
+title:
+
+type: Feature
+
+context: NewCapability       # NewCapability | ExistingCapability
+
+priority: Medium
+
+initiativeBranch:
+
+baseBranch:
+
+stage: RequirementDiscovery
+
+status: Ready
+
+previousStatus:
+
+currentMilestone:
+
+currentWorkItem:
+
+currentArtifact: requirements.md
+
+pendingApproval:
+
+blocker:
+
+nextAction: Begin Requirement Discovery
+
+createdBy: Founder
+
+createdOn:
+
+lastUpdated:

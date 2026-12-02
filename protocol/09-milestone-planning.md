@@ -1,6 +1,6 @@
-﻿# Milestone Planning Protocol
+# Milestone Planning Protocol
 
-**Version:** 1.1.0
+**Version:** 1.2.0 (neutrality revision draft)
 
 ## 1. Purpose
 
@@ -149,6 +149,22 @@ The Project Planner SHALL present the proposed Targeted Existing Tests and their
 
 The complete Product test suite SHALL NOT be required by default. Full-suite execution remains a Founder verification activity unless explicitly included in the approved Initiative scope.
 
+## 11.1 Prospective Milestone Snapshot Planning
+
+For each Milestone, the plan SHALL record snapshot applicability under Artifact Specifications section 22 and the approved Product verification policy. Where required, include the Milestone Snapshot Plan; otherwise record `Not Applicable` with rationale for Founder approval.
+
+For a required gate, the plan SHALL state that:
+
+* the Founder selects the reported Product test scope before execution;
+* the Founder owns and reports the baseline and post runs;
+* the baseline must be recorded before any Milestone Work Item starts;
+* the post run must use the exact recorded baseline scope;
+* a scope mismatch blocks comparison and review until a matching post run is supplied;
+* the Orchestrator presents the saved comparison before the Milestone decision; and
+* Founder-owned snapshot evidence supplements rather than replaces Initiative Tests and Targeted Existing Tests.
+
+Existing approved gates SHALL remain in force; do not retrofit a pre-execution baseline after implementation starts.
+
 ---
 
 # 12. Outputs
@@ -234,6 +250,8 @@ Before exiting this stage, the Project Planner SHALL verify:
 ☐ Verification Plan defined
 
 ☐ Targeted Existing Tests justified
+
+☐ Prospective Milestone Snapshot applicability and plan recorded
 
 ☐ Milestone Plan completed
 

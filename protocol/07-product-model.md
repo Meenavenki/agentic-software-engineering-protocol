@@ -1,4 +1,4 @@
-﻿# Product Model
+# Product Model
 
 **Version:** 1.1.0
 

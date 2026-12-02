@@ -1,4 +1,4 @@
-﻿# Requirement Discovery Protocol
+# Requirement Discovery Protocol
 
 **Version:** 1.1.0
 

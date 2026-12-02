@@ -1,4 +1,4 @@
-﻿# 17 - Engineering Investigation Protocol
+# 17 - Engineering Investigation Protocol
 
 Version: 1.1.0
 

@@ -1,4 +1,4 @@
-﻿# Architecture Discovery Protocol
+# Architecture Discovery Protocol
 
 **Version:** 1.0.0
 

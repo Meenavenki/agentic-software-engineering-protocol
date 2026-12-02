@@ -1,4 +1,4 @@
-﻿# AI Software Development Protocol (ASDP)
+# AI Software Development Protocol (ASDP)
 
 **Version:** 0.2
 

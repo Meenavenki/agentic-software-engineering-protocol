@@ -1,6 +1,6 @@
 # Initiative State
 
-**Version:** 1.0.0
+**Version:** 1.1.0
 
 # 1. Purpose
 
@@ -67,6 +67,8 @@ The serialized Status values are:
 * Initiative Type;
 * Initiative Context;
 * Priority;
+* Initiative Branch;
+* Base Branch;
 * Stage;
 * Status;
 * Previous Status, when required for resumption;
@@ -321,11 +323,11 @@ Before an Initiative is selected, the AI SHALL:
 
 The AI SHALL NOT silently select an Initiative.
 
-When the Founder selects an active Initiative, the session SHALL bind to that Initiative and use its isolated working tree. The AI SHALL then read `development/initiatives/<initiative>/initiative.yaml` from that working tree.
+When the Founder selects an active Initiative, the session SHALL bind to that Initiative and check out its Initiative Branch, named according to `development/workspace.md`. The AI SHALL then read `development/initiatives/<initiative>/initiative.yaml` from that branch and confirm that its recorded Initiative Branch matches. A missing branch or a mismatch SHALL be reported to the Founder before any Initiative work.
 
 When the Founder chooses to start a new Initiative, the Orchestrator SHALL invoke Initiative Lifecycle Bootstrap, create the Initiative state, register it in `active-initiatives.yaml`, and bind the session to it.
 
-When the Founder resumes a paused Initiative, the Orchestrator SHALL restore its resumable state, register it in `active-initiatives.yaml`, and bind the session to it.
+When the Founder resumes a paused Initiative, the Orchestrator SHALL check out its Initiative Branch, restore its resumable state, register it in `active-initiatives.yaml`, and bind the session to it.
 
 `active-initiatives.yaml` is only the active portfolio index. It SHALL NOT contain or replace the authoritative state held by each Initiative's `initiative.yaml`.
 

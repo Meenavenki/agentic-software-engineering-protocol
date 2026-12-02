@@ -1,6 +1,8 @@
-﻿# Milestone Execution Protocol
+# Milestone Execution Protocol
 
-**Version:** 1.2.0
+**Version:** 1.3.0 (neutrality revision draft)
+
+**Applicability:** References to framework authoring, framework limitations and standalone exceptions apply only where the approved Product verification policy mandates a framework. Otherwise use the approved Product test route and mark framework-only fields Not Applicable with rationale.
 
 ## 1. Purpose
 
@@ -94,6 +96,29 @@ Execution SHALL adhere to the following principles.
 
 ---
 
+# 5.1 Prospective Milestone Snapshot Start Gate
+
+This gate applies to Milestones marked Required in the approved Milestone Snapshot Plan under Artifact Specifications section 22.
+
+Before assigning or starting the first Work Item of a governed Milestone, the Orchestrator SHALL:
+
+1. request that the Founder select and report the Product test scope;
+2. request the Founder-owned baseline run and durable snapshot handoff;
+3. validate and record the exact scope, snapshot reference, result, date, and Founder provenance in the Milestone Snapshot Record; and
+4. confirm that the record identifies a valid pre-execution baseline.
+
+The Milestone SHALL NOT start while any required baseline field is missing or while the baseline handoff is invalid. The Orchestrator and specialist agents SHALL NOT execute the Founder-owned run as a substitute. Approved AI-owned Initiative Tests and Targeted Existing Tests remain mandatory and independent.
+
+### Baseline Snapshot Immutability
+
+Once a Founder-owned baseline snapshot has been validated and recorded in the Milestone Snapshot Record, the referenced snapshot SHALL remain immutable and available for the duration of the governed Milestone.
+
+The Orchestrator and specialist AI agents SHALL NOT modify, replace, regenerate, or delete the recorded baseline snapshot.
+
+If the baseline becomes unavailable or invalid, stop affected execution and recover valid original evidence if possible. A fresh baseline may be taken only before implementation begins. After implementation begins, an unrecoverable baseline SHALL be routed to Founder governance under Artifact Specifications section 22; no retroactive baseline is permitted.
+
+---
+
 # 6. Work Item Assignment
 
 The Orchestrator SHALL determine:
@@ -159,7 +184,7 @@ The discovery of additional work SHALL NOT invalidate the approved Milestone Pla
 
 ## Framework Limitations Discovered During Execution
 
-When permitted investigation demonstrates that a proposed Product test cannot reasonably use the repository test framework, the specialist SHALL:
+When the Product mandates a test framework and permitted investigation demonstrates that a proposed Product test cannot reasonably use it, the specialist SHALL:
 
 * stop the affected test authoring before adding a standalone test;
 * record the concrete limitation and affected behavior and cases in the assigned Work Item;
@@ -248,10 +273,10 @@ A Work Item becomes `Completed` when:
 * required artifacts have been updated;
 * acceptance criteria have been met;
 * implementation notes have been recorded when required;
-* the framework-first, exact-scope prior-exception, verification, and completion conditions in the Work Management Protocol have been satisfied; and
+* the applicable Product authoring, exact-scope prior-exception, verification, and completion conditions in the Work Management Protocol have been satisfied; and
 * applicable execution results are inventory-ready under the Test Evidence Inventory contract in the Artifact Specifications.
 
-The Orchestrator SHALL reject an added standalone test without matching prior Founder authority even when the test passes. A passing result or retrospective record SHALL NOT cure missing prior authority.
+Where a framework is mandated, the Orchestrator SHALL reject an added test that bypasses it without matching prior Founder authority even when the test passes. A passing result or retrospective record SHALL NOT cure missing prior authority.
 
 When corrections are required, the Orchestrator SHALL return the Work Item to `InProgress` with review findings recorded.
 
@@ -271,13 +296,26 @@ The AI SHALL:
 * investigate failures sufficiently to classify them as Initiative regressions, discovered pre-existing conditions, environment failures, or invalid test expectations; and
 * create or return Work Items for Initiative regressions that must be corrected.
 
-The Orchestrator SHALL assemble the Milestone's applicable Test Evidence Inventory from accepted Work Item evidence, or maintain a current repository reference to it, before Milestone completion. The inventory SHALL account explicitly for added or materially modified Suites, approved standalone exceptions, and an empty inventory when no such tests exist, using the Artifact Specifications rather than an alternate evidence schema.
+The Orchestrator SHALL assemble the Milestone's applicable Test Evidence Inventory from accepted Work Item evidence, or maintain a current repository reference to it, before Milestone completion. The inventory SHALL account explicitly for added or materially modified tests or test groups, approved standalone exceptions, and an empty inventory when no such tests exist, using the Artifact Specifications rather than an alternate evidence schema.
 
 All applicable Initiative Tests SHALL pass.
 
 Targeted Existing Tests SHALL pass unless the Founder explicitly accepts a recorded pre-existing or environment-related failure that does not invalidate the Initiative success criteria.
 
 The AI SHALL NOT run the complete Product test suite merely as a default safety step. Full-suite execution is the Founder's responsibility unless the approved Initiative explicitly requires it.
+
+## 12.1 Prospective Post Snapshot and Comparison Gate
+
+After implementation and AI-owned verification complete, but before transition to Milestone Review for a governed Milestone, the Orchestrator SHALL:
+
+1. request a Founder-owned post run using the exact recorded baseline scope;
+2. record the post snapshot reference, result, date, and Founder provenance;
+3. compare the baseline and post scope records exactly;
+4. reject and record any mismatched handoff and request a matching rerun;
+5. create or reopen the saved baseline-to-post comparison only after comparability is confirmed; and
+6. record the comparison reference, summary, and actionable inspection information.
+
+A missing post snapshot, scope mismatch, unavailable baseline, or missing comparison SHALL block transition to Milestone Review. It SHALL NOT waive or alter the approved AI Verification Plan.
 
 ---
 
@@ -293,9 +331,11 @@ A Milestone is complete when:
 * the approved Verification Plan has been executed;
 * applicable Initiative Tests have passed;
 * approved Targeted Existing Tests have passed or have an explicitly accepted disposition; and
-* every added test or material Suite modification satisfies the Work Management Protocol's framework-or-matching-prior-exception rule;
+* every added test or material test or test group modification satisfies the Work Management Protocol's approved-authoring-route or matching-prior-exception rule;
 * the Milestone's applicable Test Evidence Inventory is current and ready for Technical Review; and
-* Milestone acceptance criteria have been satisfied.
+* Milestone acceptance criteria have been satisfied;
+* the prospective Milestone Snapshot Record is complete and comparable when applicable; and
+* the baseline-to-post comparison is ready for presentation when applicable.
 
 ---
 
@@ -388,7 +428,11 @@ Before exiting this stage, the Orchestrator SHALL verify:
 
 ☐ Verification results recorded
 
-☐ Framework use or matching prior standalone authority verified for every added test
+☐ Applicable Founder-owned baseline/post record is complete and comparable
+
+☐ Applicable saved comparison is ready for Milestone Review
+
+☐ Approved authoring route or matching prior standalone authority verified for every added test
 
 ☐ Applicable Test Evidence Inventory assembled and current
 

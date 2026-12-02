@@ -1,6 +1,6 @@
-﻿# Founder Interaction Protocol
+# Founder Interaction Protocol
 
-**Version:** 1.3.1
+**Version:** 1.5.0 (neutrality revision draft)
 
 ## 1. Purpose
 
@@ -90,6 +90,14 @@ Examples include:
 The Founder requests continuation of protocol execution.
 
 The Orchestrator SHALL resume the bound Initiative from its current Initiative State.
+
+---
+
+## Continue Until Gate
+
+The Founder authorizes the Orchestrator to run successive execution cycles for the bound Initiative without further Founder input until the next point that requires the Founder.
+
+The authorization and its end conditions are defined by the Orchestrator Protocol. It SHALL NOT bypass any approval gate, Founder decision, or protocol boundary.
 
 ---
 
@@ -186,6 +194,24 @@ The Orchestrator SHALL continue execution after validating the response.
 
 ---
 
+## Provide Milestone Snapshot
+
+For a Milestone governed prospectively by Artifact Specifications v1.3.0, the Founder:
+
+* selects the reported Product test scope before Milestone execution;
+* executes and reports the potentially long baseline run;
+* hands off a durable baseline snapshot reference before implementation starts;
+* executes the post run using the exact same recorded scope after implementation and AI verification complete; and
+* hands off the durable post snapshot reference and reported result.
+
+The Orchestrator SHALL make each request at the applicable lifecycle gate, validate and record the handoff without claiming Founder execution as AI evidence, reject a scope mismatch, create or reopen the saved comparison, and present that comparison before Milestone approval is requested.
+
+The Founder may correct an incomplete handoff or rerun the post scope. The Founder cannot satisfy the pre-execution baseline gate retroactively with a snapshot created after implementation began. If the original baseline cannot be recovered, the Orchestrator SHALL stop and route the Milestone for Founder direction.
+
+These responsibilities apply only to Milestones governed by the approved Snapshot Plan under Artifact Specifications section 22. Existing approved gates remain in force. Founder-owned snapshots supplement and never replace the AI-owned Verification Plan.
+
+---
+
 ## Cancel
 
 The Founder requests termination of the current protocol execution.
@@ -230,6 +256,7 @@ Status SHALL include:
 * Work Item progress;
 * pending Founder actions;
 * pending Review Discussions;
+* pending Founder-owned Milestone snapshot handoffs or comparison presentation;
 * execution blockers; and
 * next protocol action.
 
@@ -288,45 +315,9 @@ Concurrent Initiative results SHALL be integrated using the repository's normal 
 
 ---
 
-# 11. Notifications
+# 11. Founder communication
 
-The protocol defines notification events.
-
-Examples include:
-
-* clarification required;
-* review required;
-* approval required;
-* execution blocked;
-* Milestone completed; and
-* Initiative completed.
-
-Except for the explicit `#notify` command hook defined below, the protocol SHALL
-NOT prescribe notification mechanisms.
-
-Notification delivery is implementation-specific.
-
-## Notification Acknowledgement Command
-
-The exact token `#notify` is a session-independent interaction command. It MAY
-appear in Founder input while the session is bound or unbound.
-
-When the Orchestrator encounters `#notify`, it SHALL perform no other work from
-that input and make no repository or Initiative state changes. It SHALL wait
-until every specialist AI agent currently coordinated by that Orchestrator has
-reached a terminal state, then invoke `protocol/notify.py`, respond only with a
-brief acknowledgement containing `#notify`, and immediately end the response.
-When no coordinated specialist AI agent is running, the wait condition is
-already satisfied and notification delivery is immediate.
-
-Waiting for coordinated specialist AI agents is an interaction-control action,
-not Initiative work. Specialist results remain available for the next ordinary
-Founder interaction; the `#notify` input SHALL NOT review, accept, integrate, or
-otherwise process those results.
-
-The script invocation initiates notification delivery. The returned token allows
-an implementation-specific `agent-turn-complete` mechanism to detect the
-completed response.
+The Orchestrator SHALL communicate required clarification, review, approval, blockers and completion to the Founder through the current interaction. External notification delivery is outside ASDP.
 
 ---
 
@@ -344,8 +335,7 @@ The Orchestrator SHALL execute the Founder's final decision while preserving the
 
 # 13. Interaction Independence
 
-Except for the explicit `#notify` command hook, the Founder Interaction Protocol
-SHALL remain independent of implementation technology.
+The Founder Interaction Protocol SHALL remain independent of implementation technology.
 
 The protocol SHALL NOT prescribe:
 

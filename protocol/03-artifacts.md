@@ -1,6 +1,6 @@
 # Artifact Specifications
 
-**Version:** 1.2.0
+**Version:** 1.3.0 (neutrality revision draft)
 
 # 1. Purpose
 
@@ -18,6 +18,7 @@ Product artifacts apply across Initiatives:
 
 * `development/product.md` — enduring Product definition and Product Architecture;
 * `development/engineering.md` — enduring engineering standards;
+* `development/verification.md` — approved Product verification policy;
 * `development/active-initiatives.yaml` — active portfolio index; and
 * `development/product-backlog.md` — Founder-approved proposed future Initiatives.
 
@@ -203,6 +204,8 @@ Every Milestone SHALL define:
 
 The Dependency Map is part of `milestone-plan.md`; it is not a separate artifact.
 
+For every Milestone governed by the prospective Milestone Snapshot Gate in section 22, the plan SHALL include a Milestone Snapshot Plan identifying applicability, the Founder-selected reported scope placeholder, the required pre-execution baseline handoff, the same-scope post-execution handoff, and the comparison-before-review gate.
+
 ---
 
 # 9. Initiative State — `initiative.yaml`
@@ -303,6 +306,8 @@ Required sections are:
 * Founder Decision.
 
 The Milestone Review SHALL contain the Milestone's applicable Test Evidence Inventory defined in section 21 or a current repository reference to it.
+
+For every Milestone governed by the prospective Milestone Snapshot Gate in section 22, the review SHALL contain or reference the completed Milestone Snapshot Record and SHALL present its comparison before the Founder decision.
 
 ---
 
@@ -414,33 +419,33 @@ The inventory header SHALL identify:
 * covered Milestone or Work Items;
 * reviewed delivery scope;
 * record revision and date; and
-* whether each listed Suite is added or materially modified, distinct from unchanged regression evidence.
+* whether each listed test or test group is added or materially modified, distinct from unchanged regression evidence.
 
-A Suite is materially modified when its cases, inputs, Set composition, expectations, or diagnostics change covered behavior. Cosmetic changes alone SHALL NOT classify a Suite as materially modified.
+A test or test group is materially modified when its cases, inputs, test composition, expectations, or diagnostics change covered behavior. Cosmetic changes alone SHALL NOT classify a test group as materially modified.
 
-Each framework Suite entry SHALL contain:
+Each test or logical test group entry SHALL contain:
 
 | Field group | Required content |
 |---|---|
-| Identity and traceability | Stable authored Suite ID; Python test file or collection path; added or materially modified classification; covered behavior; applicable Work Item and Milestone. |
-| Authored cases | Relevant Set IDs and authored value IDs mapped to the scenarios they verify. Opaque pytest parameter IDs MAY supplement but SHALL NOT replace authored identities. |
-| Execution instructions | Working directory; actual runner; required prerequisites and environment; copyable pytest commands; reliable relevant-case selection or an explicit authored-ID-to-collected-node mapping. |
+| Identity and traceability | Stable test or group identity; source file or collection path; added or materially modified classification; covered behavior; applicable Work Item and Milestone. |
+| Authored cases | Relevant case or scenario identities mapped to the behavior they verify. Product-specific identity fields SHALL be supplied where required by development/verification.md. |
+| Execution instructions | Working directory; actual runner; required prerequisites and environment; copyable execution commands; reliable relevant-case selection or an explicit authored-ID-to-collected-node mapping. |
 | Expected evidence | Expected success or rejection behavior; exact diagnostic codes where applicable; generated artifacts or structured evidence to inspect. An expected rejection MAY constitute a passing case. |
 | Observed evidence | Actual AI results; command and selection used; source Work Item or result record; execution date and run identity where available; known relationship to the reviewed delivery; disclosed unknown provenance. Expected and observed results SHALL remain distinct. |
-| Report navigation | Report root; report and viewer paths; generation and opening instructions; Suite and relevant case filter identities; availability and freshness limitations. |
+| Report navigation | Report root and applicable report or viewer paths; generation and opening instructions; test and relevant case selection identities; availability and freshness limitations. |
 | Review handling | Missing or stale evidence and proposed handling; relevant review-batch references; any explicit Founder execution condition; reported Founder execution, results, or concerns; required follow-up or condition revision. No reported execution SHALL be distinguishable from reported execution. |
 
 Each approved standalone exception SHALL appear as a separately identified inventory entry containing:
 
 * its standalone decision-record reference as defined by the Work Management Protocol;
 * covered behavior and applicable Work Item and Milestone;
-* its real pytest node or path and copyable execution instructions;
+* its real test identifier or path and copyable execution instructions;
 * expected and observed evidence with provenance; and
 * report or artifact navigation that actually exists.
 
-Framework Suite, Set, value, or viewer fields that do not exist for an approved standalone test SHALL be marked `Not Applicable` with the reason. Evidence that should exist but is unavailable SHALL be marked missing with its limitation and proposed handling; it SHALL NOT be represented as `Not Applicable` or fabricated. Listing a standalone test does not give it framework identity.
+Product-specific identity or viewer fields that do not exist for a test SHALL be marked `Not Applicable` with the reason. Evidence that should exist but is unavailable SHALL be marked missing with its limitation and proposed handling; it SHALL NOT be represented as `Not Applicable` or fabricated. Listing a test does not establish compliance with the approved authoring policy.
 
-An inventory with no added or materially modified Suites SHALL explicitly state that it is empty and identify the applicable verification evidence. Planned tests SHALL be labelled `Planned` and SHALL NOT be counted as delivered or executed coverage. Inventory-ready execution evidence SHALL record observed results and provenance rather than rely on a plan.
+An inventory with no added or materially modified tests or test groups SHALL explicitly state that it is empty and identify the applicable verification evidence. Planned tests SHALL be labelled `Planned` and SHALL NOT be counted as delivered or executed coverage. Inventory-ready execution evidence SHALL record observed results and provenance rather than rely on a plan.
 
 Material changes to coverage or outcomes SHALL create a refreshed inventory revision and identify affected review batches. Missing or stale evidence SHALL remain explicit until governed by the applicable review protocol. Inventory revision SHALL NOT rewrite an approved historical artifact, closed review, or completed Work Item; current review artifacts SHALL use a new linked record or current repository reference.
 
@@ -448,7 +453,36 @@ Presentation of an inventory does not establish Founder execution. When the Foun
 
 ---
 
-# 22. Creation and Mutation Rules
+# 22. Prospective Milestone Snapshot Evidence
+
+**Purpose:** Preserve Founder-owned before/after Product test snapshots as a comparable Milestone governance record without replacing AI-owned verification.
+
+Applicability SHALL be established before execution in the Founder-approved Milestone Plan according to development/verification.md. A greenfield Milestone with no meaningful baseline MAY be marked Not Applicable with explicit rationale and Founder approval. Previously approved gates remain in force; changes require applicable governance and cannot fabricate historical evidence.
+
+Each governed Milestone SHALL have one Milestone Snapshot Record containing:
+
+* Initiative and Milestone identity;
+* applicability and governing protocol version;
+* Founder-selected reported scope, including the exact test selection or command and any scope-defining options;
+* baseline snapshot reference, reported result, execution date, and Founder handoff provenance;
+* confirmation that the baseline was recorded before Milestone implementation began;
+* post snapshot reference, reported result, execution date, and Founder handoff provenance;
+* an exact-scope comparability determination;
+* any mismatch, rejected handoff, rerun request, and resolution;
+* saved comparison reference and generation date;
+* comparison summary and actionable inspection/navigation information;
+* Orchestrator presentation date; and
+* Founder comments or decision.
+
+Snapshot references SHALL identify durable imported snapshots or another repository-defined stable reference sufficient to reopen the evidence. A passing total alone is not a snapshot reference.
+
+The Founder owns selection of the reported scope and execution/reporting of both potentially long Product test runs. The Orchestrator requests each handoff, validates that required record fields are present, records provenance without claiming execution, creates or reopens the comparison, and presents it. Specialist or Orchestrator AI verification remains independently required by the approved Verification Plan and SHALL NOT be replaced, deferred, or represented by Founder-owned snapshot evidence.
+
+The post handoff is comparable only when its recorded scope exactly matches the baseline scope. A mismatch SHALL be recorded and SHALL block comparison and Milestone Review until the Founder supplies a matching post run. If a valid pre-execution baseline cannot be recovered, the Milestone cannot satisfy this gate through a new post-implementation baseline; the Orchestrator SHALL return the Milestone to the applicable governance stage for Founder direction.
+
+---
+
+# 23. Creation and Mutation Rules
 
 AI participants SHALL create artifacts only when required by the current Stage or assigned Work Item.
 

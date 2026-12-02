@@ -1,6 +1,8 @@
 # Work Management Protocol
 
-**Version:** 1.4.0
+**Version:** 1.6.0 (neutrality revision draft)
+
+**Applicability:** References to framework authoring, framework limitations and standalone exceptions apply only where the approved Product verification policy mandates a framework. Otherwise use the approved Product test route and mark framework-only fields Not Applicable with rationale.
 
 # 1. Purpose
 
@@ -92,15 +94,15 @@ Supported Execution Classes are Mechanical, Implementation, and Judgment-require
 
 Every Work Item SHALL include a `Test Authoring and Exception Fields` subsection containing:
 
-* planned Product tests and covered behaviors, including whether each test is new or materially modifies a Suite;
+* planned Product tests and covered behaviors, including whether each test is new or materially modifies a test or test group;
 * Initiative Tests added or materially modified;
 * Targeted Existing Tests;
-* Framework Authoring Plan, identifying the repository framework route or explaining why no new Product test is required;
+* Framework Authoring Plan, identifying the approved Product route, including the repository framework where mandated, or explaining why no new Product test is required;
 * Applicable Authoring Guidance Assessed;
 * Known Framework Limitation, or an explicit statement that none is claimed;
 * Standalone Exception Authority, containing a decision-record link and exact-scope match when applicable, or an explicit statement that none is requested or granted;
 * Required Test Runs; and
-* Added or Materially Modified Suite Inventory, using the Test Evidence Inventory defined by the Artifact Specifications or a current repository reference to it.
+* Added or Materially Modified Test Inventory, using the Test Evidence Inventory defined by the Artifact Specifications or a current repository reference to it.
 
 An empty or `Not Applicable` field SHALL include its reason. Planned coverage SHALL remain distinct from inventory-ready execution results.
 
@@ -150,6 +152,17 @@ InReview
 
 The Founder or Orchestrator MAY cancel a non-terminal Work Item when the cancellation remains within approved Initiative governance. Cancellation rationale SHALL be recorded.
 
+## Interrupted Execution
+
+An execution environment can be lost while a Work Item is `InProgress`, for example when a cloud environment expires. When the Orchestrator begins an execution cycle and finds an `InProgress` Work Item with no running specialist and no `InReview` submission, it SHALL:
+
+1. record the interruption in the Work Item's Status History;
+2. retain partial notes, decisions, and changes present in the durable Initiative state;
+3. treat changes that were never made durable as absent; and
+4. return the Work Item to `Ready` for reassignment.
+
+The reassigned specialist SHALL read the retained notes before continuing. An interruption SHALL NOT be recorded as a failure of the Work Item.
+
 ---
 
 # 7. Readiness
@@ -163,7 +176,7 @@ A Work Item may enter `Ready` only when:
 * its assigned Role is identified; and
 * Initiative State permits execution.
 
-When a Work Item plans a new Product test, readiness additionally requires that its intended behavior and cases, framework authoring route, applicable documented authoring guidance, Initiative Tests, Targeted Existing Tests, and required runs are identified. A planned standalone route requires a linked prior Founder decision that matches its exact scope. A pending framework-limitation discussion, a selected framework extension not yet delivered, or an unmatched exception SHALL leave affected test authoring not ready; dependencies and status SHALL represent the applicable governance state.
+When a Work Item plans a new Product test, readiness additionally requires that its intended behavior and cases, approved Product authoring route, applicable documented authoring guidance, Initiative Tests, Targeted Existing Tests, and required runs are identified. Where a mandated framework would be bypassed, a planned standalone route requires a linked prior Founder decision that matches its exact scope. A pending framework-limitation discussion, a selected framework extension not yet delivered, or an unmatched exception SHALL leave affected test authoring not ready; dependencies and status SHALL represent the applicable governance state.
 
 ---
 
@@ -171,7 +184,7 @@ When a Work Item plans a new Product test, readiness additionally requires that 
 
 The Orchestrator SHALL assign `Ready` Work Items to the appropriate Role.
 
-The assignment SHALL identify the applicable documented framework authoring guide and planned framework route for every new Product test. It SHALL identify any matching prior standalone exception rather than infer permission from the test location or surrounding code.
+The assignment SHALL identify the applicable Product test authoring guidance and planned test route for every new Product test. Where a framework is mandated, identify its documented authoring interface. It SHALL identify any matching prior standalone exception rather than infer permission from the test location or surrounding code.
 
 For every assigned Work Item, the specialist SHALL:
 
@@ -187,11 +200,13 @@ For every assigned Work Item, the specialist SHALL:
 
 ## Framework-First Test Authoring
 
-Every new test that verifies the repository Product SHALL use the repository test framework and its applicable documented authoring interface by default. This rule includes a new test case added to an existing standalone file. It does not govern the test technology selected for generated applications.
+Every new Product test SHALL comply with the approved Product test authoring policy in development/verification.md. Where that policy mandates a framework, the framework and its documented authoring interface SHALL be used, including new cases in existing standalone files. Where no framework is mandated, the approved test route is sufficient and no standalone exception is required. If no policy exists, establish and approve the applicable route before authoring. The framework-specific exception rules below apply only where a framework is mandated.
 
 Before authoring, the assigned test author SHALL assess the intended behavior and cases against the applicable documented authoring guidance recorded in the Work Item. Convenience, unfamiliarity with the framework, or the presence of nearby standalone tests SHALL NOT establish a framework limitation.
 
-A standalone test MAY be authored only when its Work Item links to an explicit prior Founder decision whose standalone disposition covers the exact proposed scope. A limitation record, pending discussion, framework-extension selection, passing test result, or authorization for different cases or locations SHALL NOT authorize standalone authoring.
+A file or component outside the Work Item's Permitted Artifacts is a scope boundary, not a framework limitation. It SHALL NOT be treated as grounds for standalone authoring or for a design chosen to avoid modifying it. The specialist SHALL request expanded Permitted Artifacts or a prerequisite Work Item from the Founder through the Orchestrator, following the same escalation discipline as Additional Engineering Context.
+
+Where a framework is mandated, a standalone test that bypasses it MAY be authored only when its Work Item links to an explicit prior Founder decision whose standalone disposition covers the exact proposed scope. A limitation record, pending discussion, framework-extension selection, passing test result, or authorization for different cases or locations SHALL NOT authorize standalone authoring.
 
 Existing standalone tests retain their verification status and MAY be executed and maintained without wholesale migration unless approved scope requires otherwise. Maintenance that adds a case or materially changes covered behavior is new test authoring and follows this section.
 
@@ -212,6 +227,8 @@ The canonical standalone decision record SHALL be stored in the affected Work It
 Only an explicit scoped standalone disposition constitutes standalone exception authority. The Work Item SHALL link to that record before authoring begins. Reuse of an earlier authorization requires the Work Item to record that its Initiative, behavior, cases, and planned locations fall wholly within the earlier decision's precise approved scope. The match SHALL NOT extend permission to other cases, files, Work Items, or future Initiatives unless they are explicitly included by that decision.
 
 A framework-extension disposition SHALL establish no standalone authority and SHALL NOT itself authorize access to or modification of framework internals. Extension work and a Founder-directed coverage revision or deferral remain subject to their applicable scope, design, dependency, Work Item, and verification-plan governance.
+
+Where the Product verification policy requires an exception index, maintain it according to that policy and cross-reference the canonical Work Item decision record.
 
 ## Additional Engineering Context
 
@@ -243,10 +260,10 @@ Repository-wide source-code investigation is permitted only when the Founder has
 
 The Orchestrator SHALL validate an `InReview` Work Item against its objective, deliverables, acceptance criteria, verification results, and permitted artifact changes.
 
-For every added test or material Suite modification, the Orchestrator SHALL verify that:
+For every added test or material test or test group modification, the Orchestrator SHALL verify that:
 
 * the applicable authoring guidance was assessed;
-* the test uses the repository framework or has a linked prior standalone exception matching its exact authored scope;
+* the test follows the approved Product authoring route, or, when bypassing a mandated framework, has a linked prior standalone exception matching its exact authored scope;
 * planned Initiative Tests and Targeted Existing Tests were handled;
 * required test runs and results are recorded; and
 * inventory-ready results satisfy the Test Evidence Inventory contract in the Artifact Specifications.
@@ -265,8 +282,6 @@ Tests retained in the permanent test suite SHALL verify enduring system behaviou
 
 ## Test Naming
 
-## Test Naming
-
 Test names and test file names SHALL describe the behaviour, component, or capability being verified.
 
 Test names and test file names SHALL NOT include Work Item identifiers, Initiative identifiers, task identifiers, implementation phases, or other workflow metadata unless such an identifier is itself part of the behaviour under test.
@@ -282,7 +297,7 @@ A Work Item becomes `Completed` only when:
 * required verification succeeds;
 * every Initiative Test assigned to the Work Item passes;
 * every Targeted Existing Test assigned to the Work Item is executed and passes, unless a failing test is explicitly classified and governed as a blocker or discovered pre-existing condition;
-* every added test or material modification to covered test behavior uses the repository framework or has a matching prior standalone exception under section 8;
+* every added test or material modification to covered test behavior follows the approved Product authoring route, or has a matching prior standalone exception where a framework is mandated under section 8;
 * required Test Authoring and Exception Fields and inventory-ready evidence are complete;
 * related artifacts are consistent;
 * temporary verification artifacts have been removed;
@@ -316,15 +331,17 @@ Conflicting Work Items SHALL be serialized or set to `Blocked` until the conflic
 
 ## Execution Class
 
-| Execution Class     | Definition                                                                                                         | Agent Tier                                                            |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------- |
-| `Mechanical`        | Bounded, well-specified work with no unresolved design questions and minimal independent judgment.                 | Lowest available tier reasonably capable of satisfying the Work Item. |
-| `Implementation`    | Work against an approved design, requirement, or specification requiring limited local engineering judgment.       | Orchestrator default tier.                                            |
-| `Judgment-required` | Work requiring architecture, ambiguity resolution, cross-cutting reasoning, or evaluation of competing approaches. | Highest available tier.                                               |
+| Execution Class     | Definition                                                                                                         | Model guidance for Adapters                                            |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------- |
+| `Mechanical`        | Bounded, well-specified work with no unresolved design questions and minimal independent judgment.                 | Least capable model reasonably able to satisfy the Work Item.          |
+| `Implementation`    | Work against an approved design, requirement, or specification requiring limited local engineering judgment.       | The Adapter's default model.                                           |
+| `Judgment-required` | Work requiring architecture, ambiguity resolution, cross-cutting reasoning, or evaluation of competing approaches. | Most capable available model.                                          |
 
-Agent-tier selection SHALL apply to the Work Item as a whole, not to individual Tasks, tool calls, test runs, or validation steps within it.
+The Adapter's Execution Class mapping is authoritative for the model and effort of each class.
 
-The Orchestrator MAY use a higher tier when execution evidence indicates that the assigned tier is insufficient. It SHALL NOT lower acceptance, validation, testing, review, or completion requirements to avoid escalation.
+Model and effort selection SHALL apply to the Work Item as a whole, not to individual Tasks, tool calls, test runs, or validation steps within it.
+
+The Orchestrator MAY use a more capable model or higher effort when execution evidence indicates that the assigned configuration is insufficient. It SHALL NOT lower acceptance, validation, testing, review, or completion requirements to avoid escalation.
 
 If execution reveals judgment requirements inconsistent with the assigned Execution Class, the specialist SHALL return the Work Item to the Orchestrator for reclassification before proceeding with the affected work.
 
@@ -335,9 +352,24 @@ Each bound Orchestrator SHALL have an Adapter defining:
 | Neutral concept | Definition |
 |---|---|
 | Context reuse | How relevant specialist context is continued, resumed, derived, shared, or otherwise reused. |
-| Agent tiers | The available relative capability tiers. |
-| Effort levels | The available relative reasoning or execution-effort levels. |
-| Execution mapping | How the three Execution Classes map to agent tiers and effort levels. |
+| Execution mapping | The model and effort used for each of the three Execution Classes. |
+| Role mapping | The model and effort used for work outside Work Items: the Orchestrator session and specialist Roles in governance and review stages. |
+
+### Execution Environments
+
+A session runs in one execution environment, `local` or `cloud`. The environment SHALL be explicitly declared at binding time together with the `<orchestrator-id>`. When no environment is declared, the environment is `local`.
+
+An Adapter SHALL contain a section for each environment it supports. An environment section MAY:
+
+* override any required mapping for that environment; and
+* define the following concepts.
+
+| Environment concept | Definition | Default when undefined |
+|---|---|---|
+| Durable persistence | How Initiative state and completed work become durable on the Initiative Branch so that a later session or environment can resume from them. | The working tree is durable. |
+| Environment constraints | Execution-environment rules, such as how tests are run, network limits, and capabilities unavailable in that environment. | None. |
+
+Declaring an environment for which the Adapter has no section is an Undefined-Mechanism Failure Condition.
 
 Adapter mappings are implementation-specific. The Adapter contract and the Work Management Protocol obligations are normative.
 
@@ -355,7 +387,7 @@ On an Undefined-Mechanism Failure Condition, the Orchestrator SHALL:
 2. emit an explicit alert; and
 3. prevent Work Items in the Initiative from entering `Ready` until the configuration gap is resolved.
 
-The Orchestrator SHALL NOT silently substitute an arbitrary context-reuse strategy, agent tier, or effort level.
+The Orchestrator SHALL NOT silently substitute an arbitrary context-reuse strategy, model, effort level, or execution environment.
 
 ---
 
